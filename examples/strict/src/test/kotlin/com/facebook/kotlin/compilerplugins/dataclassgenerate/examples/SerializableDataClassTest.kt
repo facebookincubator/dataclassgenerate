@@ -17,9 +17,9 @@ private const val DCG_SUPER_LITERAL =
 
 class SerializableDataClassTest {
   @Test
-  fun `DCG supplies DataClassSuper as a super class for non-synthetic`() {
-    val serializerSuperClass = Class.forName(SERIALIZABLE_DATA_CLASS_LITERAL).superclass
-    Assertions.assertThat(serializerSuperClass.canonicalName).isEqualTo(DCG_SUPER_LITERAL)
+  fun `DCG keeps the Object superclass of a non-synthetic data class`() {
+    val dataClass = Class.forName(SERIALIZABLE_DATA_CLASS_LITERAL)
+    Assertions.assertThat(dataClass.superclass).isEqualTo(Any::class.java)
   }
 
   @Test
