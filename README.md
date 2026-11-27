@@ -30,7 +30,6 @@ import com.facebook.kotlin.compilerplugins.dataclassgenerate.gradle.DataClassGen
 dataClassGenerate {
     enabled.set(true/false) // defaults to true
     mode.set(DataClassGenerateMode.EXPLICIT/STRICT/IMPLICIT) // defaults to EXPLICIT
-    generateSuperClass.set(true/false) // defaults to false
 }
 ```
 
@@ -55,8 +54,6 @@ _NOTE:_ DCG does not configure `copy`, `componentN`, and other methods, but [Red
 1. Configures code generation of `equals` and `hashCode` methods.
     - `@DataClassGenerate(equalsHashCode = Mode.KEEP)` will generate `equals` and `hashCode` as in usual data class.
     - `@DataClassGenerate(equalsHashCode = Mode.OMIT)` will NOT generate `equals` and `hashCode` for an annotated data class.
-1. Adds a marker super class `DataClassSuper` for suitable Data Classes to make them available for Redex [Class Merging Optimization](https://github.com/facebook/redex/blob/main/docs/passes.md#classmergingpass).
-    - Do not upcast data classes to `DataClassSuper`. There is no guarantee a concrete data class will get a marker super class.
 
 
 ### Generation modes

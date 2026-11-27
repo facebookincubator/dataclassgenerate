@@ -16,7 +16,4 @@ object DataClassGenerateExt {
       FqName("com.facebook.kotlin.compilerplugins.dataclassgenerate.annotation.DataClassGenerate")
   val tsAnnotationArg = Name.identifier("toString")
   val eqHcAnnotationArg = Name.identifier("equalsHashCode")
-
-  /** This property could be updated by compiler plugin configs */
-  var generateSuperClass: Boolean = true
 }

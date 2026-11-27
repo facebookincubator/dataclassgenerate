@@ -15,12 +15,9 @@ import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.findAnnotation
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.getValueArgument
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.isDataClass
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.isLikelyMethodOfSyntheticClass
-import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.isLikelySynthetic
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.isSynthesized
-import com.facebook.kotlin.compilerplugins.dataclassgenerate.misc.superClassLiteral
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.visitor.EqualsMethodVisitor
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.visitor.HashCodeMethodVisitor
-import com.facebook.kotlin.compilerplugins.dataclassgenerate.visitor.SuperClassInitCallOverrideVisitor
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.visitor.ToStringMethodVisitor
 import org.jetbrains.kotlin.codegen.ClassBuilder
 import org.jetbrains.kotlin.codegen.DelegatingClassBuilder
@@ -32,12 +29,6 @@ import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.resolve.descriptorUtil.fqNameSafe
 import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 import org.jetbrains.org.objectweb.asm.MethodVisitor
-import org.jetbrains.org.objectweb.asm.signature.SignatureReader
-import org.jetbrains.org.objectweb.asm.signature.SignatureVisitor
-import org.jetbrains.org.objectweb.asm.signature.SignatureWriter
-
-const val GENERATED_SUPER =
-    "com/facebook/kotlin/compilerplugins/dataclassgenerate/superclass/DataClassSuper"
 
 class DataClassGenerateBuilder(
     // As of Kotlin 1.7.21 K2 compiler supplies [null] as a [PsiElement] origin in [defineClass]
@@ -63,8 +54,6 @@ class DataClassGenerateBuilder(
       superName: String,
       interfaces: Array<out String>,
   ) {
-    var effectiveSuperName = superName
-    var effectiveSignature = signature
     // K1 handling
     val originElement = declarationOrigin.element
     if (originElement is KtClass) {
@@ -73,11 +62,6 @@ class DataClassGenerateBuilder(
           throw DataClassGenerateStrictModeViolationException(
               generateStrictModeViolationMessage(originElement.fqName),
           )
-        }
-
-        if (!name.isLikelySynthetic() && shouldOverrideSuperClass(superName)) {
-          effectiveSuperName = GENERATED_SUPER
-          effectiveSignature = rewriteSignature(signature)
         }
       }
     }
@@ -91,11 +75,6 @@ class DataClassGenerateBuilder(
                 generateStrictModeViolationMessage(originElement.fqNameSafe),
             )
           }
-
-          if (!name.isLikelySynthetic() && shouldOverrideSuperClass(superName)) {
-            effectiveSuperName = GENERATED_SUPER
-            effectiveSignature = rewriteSignature(signature)
-          }
         }
       }
     }
@@ -105,8 +84,8 @@ class DataClassGenerateBuilder(
         version,
         access,
         name,
-        effectiveSignature,
-        effectiveSuperName,
+        signature,
+        superName,
         interfaces,
     )
   }
@@ -121,15 +100,6 @@ class DataClassGenerateBuilder(
   ): MethodVisitor {
     val originalVisitor = super.newMethod(origin, access, name, desc, signature, exceptions)
     if (origin.isDataClass() && !origin.isLikelyMethodOfSyntheticClass()) {
-      val superClassLiteral = origin.superClassLiteral()
-      val shouldGenerateSuperclass = shouldOverrideSuperClass(superClassLiteral)
-
-      // We should override <init> call if we're generating a super class.
-      if (name == INIT_METHOD_SIGNATURE) {
-        return if (shouldGenerateSuperclass) SuperClassInitCallOverrideVisitor(originalVisitor)
-        else originalVisitor
-      }
-
       origin.findAnnotation(DataClassGenerateExt.annotationFqName).let { ad ->
         // We should not change methods if they were declared explicitly.
         if (origin.isSynthesized() && !shouldGenerate(name, ad)) {
@@ -144,41 +114,6 @@ class DataClassGenerateBuilder(
     }
 
     return originalVisitor
-  }
-
-  fun shouldOverrideSuperClass(superClassLiteral: String): Boolean =
-      DataClassGenerateExt.generateSuperClass && superClassLiteral == OBJECT_LITERAL
-
-  private fun rewriteSignature(signature: String?): String? {
-    // Note classes without generics have null signature.
-    if (signature == null) {
-      return null
-    }
-
-    val signatureReader = SignatureReader(signature)
-    val signatureWriter =
-        object : SignatureWriter() {
-          var nextClassTypeIsSuperclass = false
-
-          override fun visitSuperclass(): SignatureVisitor {
-            nextClassTypeIsSuperclass = true
-            return super.visitSuperclass()
-          }
-
-          override fun visitClassType(name: String) {
-            var remappedName = name
-            // Only remap the superclass, not any classes visited in formal types or interfaces.
-            if (nextClassTypeIsSuperclass) {
-              if (name == OBJECT_LITERAL) {
-                remappedName = GENERATED_SUPER
-              }
-              nextClassTypeIsSuperclass = false
-            }
-            super.visitClassType(remappedName)
-          }
-        }
-    signatureReader.accept(signatureWriter)
-    return signatureWriter.toString()
   }
 
   private fun KtClass.isAnnotatedWithDataClassGenerate(): Boolean {
@@ -235,5 +170,3 @@ fun generateStrictModeViolationMessage(fqName: FqName?): String {
 }
 
 class DataClassGenerateStrictModeViolationException(message: String) : RuntimeException(message)
-
-private const val INIT_METHOD_SIGNATURE = "<init>"

@@ -9,7 +9,6 @@ package com.facebook.kotlin.compilerplugins.dataclassgenerate
 
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.CompilerConfigurationProperties
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.CompilerConfigurationProperties.ENABLED
-import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.CompilerConfigurationProperties.GENERATE_SUPER_CLASS
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.CompilerConfigurationProperties.MODE
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.PluginMode
 import org.jetbrains.kotlin.compiler.plugin.AbstractCliOption
@@ -31,8 +30,6 @@ class DataClassGenerateCommandLineProcessor : CommandLineProcessor {
     when (option) {
       ENABLED.cliOption -> configuration.put(ENABLED.configurationKey, value.toBoolean())
       MODE.cliOption -> configuration.put(MODE.configurationKey, PluginMode.valueOf(value))
-      GENERATE_SUPER_CLASS.cliOption ->
-          configuration.put(GENERATE_SUPER_CLASS.configurationKey, value.toBoolean())
       else -> throw CliOptionProcessingException("Unknown option: ${option.optionName}")
     }
   }

@@ -31,11 +31,9 @@ include(
     ":examples:explicit",
     ":examples:implicit",
     ":examples:innerclass",
-    ":examples:nosuperclass",
     ":examples:optout",
     ":examples:println",
     ":examples:strict",
-    ":examples:superclass",
 )
 
 includeBuild("gradleplugin")

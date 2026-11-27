@@ -33,8 +33,6 @@ enum class Mode {
  *   in usual Data Class.
  * - `@DataClassGenerate(equalsHashCode = Mode.OMIT)` will omit (NOT generate) `equals` and
  *   `hashCode` for an annotated Data Class.
- * 3. Adds a marker super class `DataClassSuper` for suitable Data Classes, to make them available
- *    for Redex Class Merging Optimization.
  *
  * DataClassGenerate compiler plugin has multiple modes:
  * - EXPLICIT - The default mode. If Data Class is annotated with @DataClassGenerate - processes it

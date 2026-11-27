@@ -12,27 +12,11 @@ import org.junit.Test
 
 private const val SERIALIZABLE_DATA_CLASS_LITERAL =
     "com.facebook.kotlin.compilerplugins.dataclassgenerate.examples.SerializableDataClass"
-private const val DCG_SUPER_LITERAL =
-    "com.facebook.kotlin.compilerplugins.dataclassgenerate.superclass.DataClassSuper"
 
 class SerializableDataClassTest {
   @Test
   fun `DCG keeps the Object superclass of a non-synthetic data class`() {
     val dataClass = Class.forName(SERIALIZABLE_DATA_CLASS_LITERAL)
     Assertions.assertThat(dataClass.superclass).isEqualTo(Any::class.java)
-  }
-
-  @Test
-  fun `DCG does not supply DataClassSuper as a super class of synthetic $$serializer`() {
-    val serializerSuperClass =
-        Class.forName("$SERIALIZABLE_DATA_CLASS_LITERAL\$\$serializer").superclass
-    Assertions.assertThat(serializerSuperClass.canonicalName).isNotEqualTo(DCG_SUPER_LITERAL)
-  }
-
-  @Test
-  fun `DCG does not supply DataClassSuper as a super class of synthetic $Companion`() {
-    val serializerSuperClass =
-        Class.forName("$SERIALIZABLE_DATA_CLASS_LITERAL\$Companion").superclass
-    Assertions.assertThat(serializerSuperClass.canonicalName).isNotEqualTo(DCG_SUPER_LITERAL)
   }
 }

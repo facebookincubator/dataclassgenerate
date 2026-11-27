@@ -40,22 +40,10 @@ class DataClassGeneratePlugin : KotlinCompilerPluginSupportPlugin {
     kotlinCompilation.dependencies {
       compileOnly("com.facebook.kotlin.compilerplugins.dataclassgenerate:annotation:$dcgVersion")
     }
-
-    if (extension.generateSuperClass.get()) {
-      kotlinCompilation.dependencies {
-        implementation(
-            "com.facebook.kotlin.compilerplugins.dataclassgenerate:superclass:$dcgVersion",
-        )
-      }
-    }
     return project.provider {
       listOf(
           SubpluginOption(key = "enabled", value = extension.enabled.get().toString()),
           SubpluginOption(key = "mode", value = extension.mode.get().toString()),
-          SubpluginOption(
-              key = "generateSuperClass",
-              value = extension.generateSuperClass.get().toString(),
-          ),
       )
     }
   }

@@ -16,13 +16,6 @@ abstract class DataClassGeneratePluginExtension @Inject constructor(objects: Obj
 
   val mode: Property<DataClassGenerateMode> =
       objects.property(DataClassGenerateMode::class.java).convention(DataClassGenerateMode.EXPLICIT)
-
-  /**
-   * Adds a marker super class [DataClassSuper] for suitable data classes to make them available for
-   * [Redex Class Merging Optimization](https://github.com/facebook/redex/blob/main/docs/passes.md#classmergingpass).
-   */
-  val generateSuperClass: Property<Boolean> =
-      objects.property(Boolean::class.javaObjectType).convention(false)
 }
 
 enum class DataClassGenerateMode {

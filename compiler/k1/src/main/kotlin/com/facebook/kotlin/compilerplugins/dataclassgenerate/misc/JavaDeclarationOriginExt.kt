@@ -15,8 +15,6 @@ import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.descriptors.IrBasedClassDescriptor
 import org.jetbrains.kotlin.ir.descriptors.IrBasedDeclarationDescriptor
 import org.jetbrains.kotlin.name.FqName
-import org.jetbrains.kotlin.resolve.descriptorUtil.fqNameOrNull
-import org.jetbrains.kotlin.resolve.descriptorUtil.getSuperClassNotAny
 import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 import org.jetbrains.kotlin.resolve.lazy.descriptors.LazyClassDescriptor
 
@@ -33,11 +31,6 @@ internal val JvmDeclarationOrigin.containingClassDescriptor: ClassDescriptor?
 internal fun JvmDeclarationOrigin.isDataClass(): Boolean =
     (containingClassDescriptor?.isData == true &&
         containingClassDescriptor?.kind == ClassKind.CLASS) ?: false
-
-internal fun JvmDeclarationOrigin.superClassLiteral(): String {
-  val superName = containingClassDescriptor?.getSuperClassNotAny()?.fqNameOrNull()
-  return superName?.toString()?.replace(".", "/") ?: OBJECT_LITERAL
-}
 
 internal fun JvmDeclarationOrigin.isLikelyMethodOfSyntheticClass(): Boolean =
     containingClassDescriptor?.name?.asString()?.isLikelySynthetic() ?: false

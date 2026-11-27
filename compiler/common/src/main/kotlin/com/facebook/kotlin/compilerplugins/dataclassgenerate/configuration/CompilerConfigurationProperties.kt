@@ -27,16 +27,6 @@ object CompilerConfigurationProperties {
       PluginMode.EXPLICIT,
   )
 
-  val GENERATE_SUPER_CLASS = CompilerConfigurationProperty(
-      CliOption(
-          "generateSuperClass",
-          "<true | false>",
-          "whether a super class should be generated for appropriate data classes",
-          required = false,
-      ),
-      CompilerConfigurationKey("generateSuperClass"),
-      true,
-  )
   val all
-    get() = listOf(ENABLED, MODE, GENERATE_SUPER_CLASS)
+    get() = listOf(ENABLED, MODE)
 }

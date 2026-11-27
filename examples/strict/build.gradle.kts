@@ -22,7 +22,6 @@ android {
 
 dataClassGenerate {
   mode.set(DataClassGenerateMode.STRICT)
-  generateSuperClass.set(true)
 }
 
 dependencies {

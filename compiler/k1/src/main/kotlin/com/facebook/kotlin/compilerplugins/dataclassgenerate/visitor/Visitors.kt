@@ -20,7 +20,7 @@ class HashCodeMethodVisitor(private val owner: String, original: MethodVisitor) 
   descriptor: ()I
   Code:
        0: aload_0
-       Method com/facebook/kotlin/compilerplugins/dataclassgenerate/superclass/DataClassSuper.hashCode:()I
+       Method java/lang/Object.hashCode:()I
        1: invokespecial
        4: ireturn
    */
@@ -40,7 +40,7 @@ class EqualsMethodVisitor(private val owner: String, original: MethodVisitor) :
   Code:
        0: aload_0
        1: aload_1
-       Method com/facebook/kotlin/compilerplugins/dataclassgenerate/superclass/DataClassSuper.equals:(Ljava/lang/Object;)Z
+       Method java/lang/Object.equals:(Ljava/lang/Object;)Z
        2: invokespecial
        5: ireturn
    */
@@ -60,7 +60,7 @@ class ToStringMethodVisitor(private val owner: String, original: MethodVisitor) 
   descriptor: ()Ljava/lang/String;
   Code:
        0: aload_0
-       Method com/facebook/kotlin/compilerplugins/dataclassgenerate/superclass/DataClassSuper.toString:()Ljava/lang/String;
+       Method java/lang/Object.toString:()Ljava/lang/String;
        1: invokespecial
        4: areturn
    */

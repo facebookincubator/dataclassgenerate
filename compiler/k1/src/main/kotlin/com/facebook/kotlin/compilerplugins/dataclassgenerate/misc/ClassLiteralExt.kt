@@ -12,9 +12,9 @@ const val OBJECT_LITERAL = "java/lang/Object"
 typealias ClassLiteral = String
 
 /**
- * We want to avoid extra super class generation for all synthetic classes If synthetic class is a
- * result of a compiler plugin's codegen we may wrongly inherit original classe's properties like
- * `isData` Patterns we want to avoid:
+ * DCG leaves the methods of synthetic classes alone. If a synthetic class is a result of a compiler
+ * plugin's codegen we may wrongly inherit original classe's properties like `isData`. Patterns we
+ * want to avoid:
  * - kotlin Companion objects
  * - kotlinx-serialization $$serializer helpers
  * - fb-@Plugin $delegate
