@@ -7,4 +7,4 @@
 
 @file:Suppress("MissingPackageStatement")
 
-const val VERSION_NAME = "1.2.0"
+const val VERSION_NAME = "1.3.0"

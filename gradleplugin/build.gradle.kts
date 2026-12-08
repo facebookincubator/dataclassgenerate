@@ -5,6 +5,8 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
   alias(libs.plugins.kotlin)
   alias(libs.plugins.nexus.publish.plugin)
@@ -34,9 +36,11 @@ dependencies {
   compileOnly(libs.kotlin.gradlePlugin.api)
 }
 
-kotlin { jvmToolchain(8) }
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_1_8) } }
 
 java {
+  sourceCompatibility = JavaVersion.VERSION_1_8
+  targetCompatibility = JavaVersion.VERSION_1_8
   withSourcesJar()
   withJavadocJar()
 }

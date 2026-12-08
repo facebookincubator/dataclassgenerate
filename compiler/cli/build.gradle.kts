@@ -11,8 +11,6 @@ plugins {
   id("publish")
 }
 
-kotlin { jvmToolchain(8) }
-
 java {
   withSourcesJar()
   withJavadocJar()
@@ -32,9 +30,7 @@ dependencies {
   testImplementation(libs.assertj.core)
   testImplementation(libs.junit)
   testImplementation(libs.junit)
-  testImplementation(libs.byte.buddyAgent)
   testImplementation(libs.junit)
   testImplementation(libs.ow2.asm)
   testImplementation(libs.ow2.asmUtil)
-  testImplementation(libs.mockito.kotlin)
 }

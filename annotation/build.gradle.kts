@@ -12,5 +12,4 @@ plugins {
 
 kotlin {
   jvm()
-  jvmToolchain(8)
 }

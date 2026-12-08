@@ -10,31 +10,30 @@ package com.facebook.kotlin.compilerplugins.dataclassgenerate
 import com.facebook.kotlin.compilerplugins.dataclassgenerate.configuration.CompilerConfigurationProperty
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.jetbrains.kotlin.compiler.plugin.CliOption
+import org.jetbrains.kotlin.config.CompilerConfigurationKey
 import org.junit.Test
-import org.mockito.Mockito.`when`
-import org.mockito.kotlin.mock
 
 class CompilerConfigurationPropertyTest {
 
-  private val requiredCliOption = mock<CliOption>().apply { `when`(this.required).thenReturn(true) }
-  private val notRequiredCliOption =
-      mock<CliOption>().apply { `when`(this.required).thenReturn(false) }
+  private val requiredCliOption = CliOption("option", "<value>", "Test", required = true)
+  private val notRequiredCliOption = CliOption("option", "<value>", "Test", required = false)
+  private val configurationKey = CompilerConfigurationKey.create<Boolean>("option")
 
   @Test
   fun `fail CompilerConfigurationProperty init if default is null and cli option not required`() {
     assertThatThrownBy {
-          CompilerConfigurationProperty<Boolean>(notRequiredCliOption, mock(), null)
+          CompilerConfigurationProperty<Boolean>(notRequiredCliOption, configurationKey, null)
         }
         .isInstanceOf(IllegalArgumentException::class.java)
   }
 
   @Test
   fun `CompilerConfigurationProperty init if default is null and cli option required`() {
-    CompilerConfigurationProperty<Boolean>(requiredCliOption, mock(), null)
+    CompilerConfigurationProperty<Boolean>(requiredCliOption, configurationKey, null)
   }
 
   @Test
   fun `CompilerConfigurationProperty init if default is not null and option required`() {
-    CompilerConfigurationProperty<Boolean>(requiredCliOption, mock(), true)
+    CompilerConfigurationProperty<Boolean>(requiredCliOption, configurationKey, true)
   }
 }

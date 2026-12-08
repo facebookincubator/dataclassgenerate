@@ -44,6 +44,14 @@ subprojects {
     targetCompatibility = JavaVersion.VERSION_1_8.toString()
   }
 
+  // Compile with the JDK that runs Gradle, but keep publishing Java 8 bytecode and metadata.
+  pluginManager.withPlugin("java") {
+    extensions.configure<JavaPluginExtension> {
+      sourceCompatibility = JavaVersion.VERSION_1_8
+      targetCompatibility = JavaVersion.VERSION_1_8
+    }
+  }
+
   pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
     project.tasks.withType<KotlinCompile>().configureEach {
       compilerOptions.freeCompilerArgs.add("-progressive")
