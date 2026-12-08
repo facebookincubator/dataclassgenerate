@@ -5,4 +5,6 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@file:Suppress("MissingPackageStatement")
+
 const val VERSION_NAME = "1.2.0"
