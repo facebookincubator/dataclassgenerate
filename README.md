@@ -33,6 +33,8 @@ dataClassGenerate {
 }
 ```
 
+Versions before 1.3.0 could also make data classes extend a marker superclass, `DataClassSuper`, when `generateSuperClass` was set. Version 1.3.0 removed that option.
+
 ## How it works
 DataClassGenerate Kotlin Compiler Plugin processes `@DataClassGenerate` annotation.
 
@@ -47,7 +49,7 @@ _NOTE:_ DCG does not configure `copy`, `componentN`, and other methods, but [Red
 `@DataClassGenerate` is applicable only to Kotlin data classes, and will not make any change if applied to a regular class (*Unfortunately, Kotlin does not have a data class as an annotation target*).
 
 
-`@DataClassGenerate` annotation, together with applied DataClassGenerate compiler plugin, does 3 things:
+`@DataClassGenerate` annotation, together with applied DataClassGenerate compiler plugin, does 2 things:
 1. Configures code generation of `toString` method.
     - `@DataClassGenerate(toString = Mode.KEEP)` will generate `toString` as in a usual data class.
     - `@DataClassGenerate(toString = Mode.OMIT)` will NOT generate `toString` for an annotated data class.
@@ -91,7 +93,6 @@ Kotlin allows annotation parameter name ommission. The table below explains `@Da
 In `STRICT` mode:
 - Plugin applies only to data classes annotated with `@DataClassGenerate(...)`.
    - DCG will act following annotation instructions for method generation.
-   - DCG will add marker super classes.
 
 - Plugin reports a compilation error whenever it sees a data class without `@DataClassGenerate(...)` annotation.
 
@@ -111,7 +112,7 @@ data class B(val l:Long)
 ### `EXPLICIT` mode (current default)
 In `EXPLICIT` mode:
 - If a data class is annotated with `@DataClassGenerate`, DCG will act according to the annotation instructions for method generation.
-- If data class is NOT annotated with @DataClassGenerate, DCG will only add marker super classes (read previous section for details).
+- If a data class is NOT annotated with `@DataClassGenerate`, DCG leaves it unchanged.
 
 Example:
 
@@ -122,11 +123,8 @@ Example:
 @DataClassGenerate(toString = Mode.KEEP, equalsHashCode = Mode.KEEP)
 data class A(val i:Int)
 
-// Plugin will only create a marker super class
-data class B(val l:Long)
-
 // Plugin will do nothing
-data class C(val l:Long): SomeSuperClass()
+data class B(val l:Long)
 ```
 
 ## Public talks
